@@ -1,0 +1,91 @@
+/*
+ * Visual Direction: Harbor Manifest
+ * Style: Minimalist Neutral + Single Accent (Engineering Workbench)
+ *
+ * Palette (OKLCH, cool-slate tinted neutrals + maritime cobalt accent):
+ *   --canvas:        oklch(98.2% 0.004 240)  Page drafting canvas
+ *   --surface:       oklch(100% 0 0)         Elevated workbench panels and code inputs
+ *   --surface-muted: oklch(95.8% 0.006 240)  Recessed toolbars, table headers, diff gutters
+ *   --ink:           oklch(19.5% 0.015 245)  Primary typography and headings
+ *   --ink-muted:     oklch(48.5% 0.014 245)  Secondary labels and technical metadata
+ *   --border:        oklch(89.5% 0.009 240)  1px structural hairlines
+ *   --accent:        oklch(44.5% 0.125 245)  Maritime cobalt for primary CTA and focus states
+ *
+ * Typography:
+ *   Display & UI: Plus Jakarta Sans (500, 600, 700)
+ *   Code & Diffs: JetBrains Mono (400, 500, 600)
+ *
+ * Layout Concept:
+ *   Left-aligned two-pane engineering workbench placing the Docker Compose editor
+ *   and service update selector beside live Pull Request, Git Diff, Changelog,
+ *   and Renovate output tabs directly above the fold.
+ *
+ * Memorable Principle:
+ *   Synchronized service update matrix paired with real unified diff gutters
+ *   and maritime-cobalt focus anchors; every surrounding chrome element stays quiet.
+ */
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-canvas: oklch(98.2% 0.004 240);
+  --color-surface: oklch(100% 0 0);
+  --color-surface-muted: oklch(95.8% 0.006 240);
+  --color-surface-hover: oklch(93.8% 0.008 240);
+
+  --color-ink: oklch(19.5% 0.015 245);
+  --color-ink-secondary: oklch(34.5% 0.015 245);
+  --color-ink-muted: oklch(48.5% 0.014 245);
+
+  --color-border: oklch(89.5% 0.009 240);
+  --color-border-strong: oklch(81.5% 0.012 242);
+
+  --color-accent: oklch(44.5% 0.125 245);
+  --color-accent-hover: oklch(38.5% 0.125 245);
+  --color-accent-soft: oklch(94.8% 0.024 245);
+  --color-accent-border: oklch(81.5% 0.055 245);
+  --color-accent-ink: oklch(99% 0.003 240);
+
+  --color-status-add: oklch(42% 0.12 155);
+  --color-status-add-bg: oklch(95.8% 0.028 155);
+  --color-status-add-border: oklch(85.5% 0.06 155);
+
+  --color-status-warn: oklch(50% 0.13 75);
+  --color-status-warn-bg: oklch(96.4% 0.032 82);
+  --color-status-warn-border: oklch(87.5% 0.065 80);
+
+  --color-status-danger: oklch(47% 0.155 25);
+  --color-status-danger-bg: oklch(96.2% 0.026 25);
+  --color-status-danger-border: oklch(86.5% 0.065 25);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-full: 9999px;
+
+  --shadow-popover:
+    0 2px 6px oklch(22% 0.02 245 / 0.06),
+    0 12px 28px oklch(22% 0.02 245 / 0.1);
+  --shadow-modal:
+    0 4px 12px oklch(22% 0.02 245 / 0.08),
+    0 24px 48px oklch(22% 0.02 245 / 0.16);
+
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --primary: var(--color-accent);
+  --muted: var(--color-surface-muted);
+  --border: var(--color-border);
+  --ring: var(--color-accent);
+  --destructive: var(--color-status-danger);
+}
