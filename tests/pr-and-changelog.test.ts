@@ -48,6 +48,37 @@ describe("generatePullRequestBundle", () => {
     expect(renovateParsed["docker-compose"].managerFilePatterns[0]).toContain("compose\\.yaml");
     expect(renovateParsed.packageRules).toHaveLength(2);
   });
+
+  it("preserves explicit YAML quotes and enables docker:pinDigests when digest pinning is active", () => {
+    const quotedYaml = `services:
+  cache:
+    image: "redis:7.2.3-alpine"
+    restart: unless-stopped
+`;
+    const bundle = generatePullRequestBundle({
+      yaml: quotedYaml,
+      fileName: "compose.yaml",
+      repository: "data-platform/postgres-stack",
+      baseBranch: "main",
+      commitPrefix: "build(docker)",
+      includeDigestPinning: true,
+      autoMergePatch: false,
+      updates: [
+        {
+          serviceName: "cache",
+          currentImage: "redis:7.2.3-alpine",
+          targetImage: "redis:7.4.2-alpine@sha256:5e6f7a8b9c0d",
+          currentTag: "7.2.3-alpine",
+          targetTag: "7.4.2-alpine",
+          severity: "minor",
+        },
+      ],
+    });
+
+    expect(bundle.updatedYaml).toContain('image: "redis:7.4.2-alpine@sha256:5e6f7a8b9c0d"');
+    const renovateParsed = JSON.parse(bundle.renovateConfigJson);
+    expect(renovateParsed.extends).toContain("docker:pinDigests");
+  });
 });
 
 describe("buildChangelogOutputs", () => {
